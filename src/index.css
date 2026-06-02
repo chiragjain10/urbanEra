@@ -1,0 +1,6 @@
+/* Global font family */
+html, body, #root {
+  font-family: "Manrope", "Montserrat", "Roboto", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

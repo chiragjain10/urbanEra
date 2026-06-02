@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Theme - Enhanced Premium Colors */
+  --color-primary: 99 102 241; /* Premium indigo */
+  --color-primary-light: 129 140 248;
+  --color-primary-dark: 79 70 229;
+  --color-secondary: 236 72 153; /* Premium pink */
+  --color-secondary-light: 244 114 182;
+  --color-secondary-dark: 219 39 119;
+  --color-accent: 245 158 11; /* Premium amber */
+  --color-accent-light: 251 191 36;
+  --color-accent-dark: 217 119 6;
+  --color-background: 250 250 252; /* Very light gray with blue tint */
+  --color-surface: 255 255 255;
+  --color-text: 23 23 38; /* Dark blue-gray */
+  --color-text-muted: 105 105 124;
+  --color-border: 228 228 237;
+}
+
+.dark {
+  /* Dark Theme - Enhanced Premium Colors */
+  --color-primary: 139 92 246; /* Premium violet */
+  --color-primary-light: 167 139 250;
+  --color-primary-dark: 109 40 217;
+  --color-secondary: 14 165 233; /* Premium sky blue */
+  --color-secondary-light: 56 189 248;
+  --color-secondary-dark: 7 89 133;
+  --color-accent: 252 211 77; /* Premium gold */
+  --color-accent-light: 253 230 138;
+  --color-accent-dark: 245 158 11;
+  --color-background: 15 15 25; /* Deep navy blue */
+  --color-surface: 26 26 42;
+  --color-text: 243 244 246;
+  --color-text-muted: 156 163 175;
+  --color-border: 45 45 65;
+}
+
+/* Base styles */
+body {
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-text));
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Provide default border color using tokens */
+* {
+  border-color: rgb(var(--color-border));
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-primary), 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-primary), 0.4);
+}
+
+/* Enhanced button styles */
+.btn-primary {
+  /* Light mode button color: #B07D62 */
+  background: linear-gradient(135deg, #B07D62, #996652);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #bf8a74, #B07D62);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark mode button color: Yellow */
+.dark .btn-primary {
+  background: linear-gradient(135deg, #FACC15, #EAB308);
+  color: #1f1f2b;
+}
+
+.dark .btn-primary:hover {
+  background: linear-gradient(135deg, #fde047, #FACC15);
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.25);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, rgb(var(--color-secondary)), rgb(var(--color-secondary-dark)));
+  color: white;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, rgb(var(--color-secondary-light)), rgb(var(--color-secondary)));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Card styles */
+.card {
+  background-color: rgb(var(--color-surface));
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark .card:hover {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Premium Shadows */
+.shadow-premium {
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.hover\:shadow-premium:hover {
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.dark .shadow-premium {
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.dark .hover\:shadow-premium:hover {
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.6),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle gradient top edge helper */
+.gradient-cap {
+  position: relative;
+}
+.gradient-cap::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgb(var(--color-primary)), rgb(var(--color-accent)));
+  opacity: 0.6;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+/* Light-mode heading softness and dark-mode strength */
+body:not(.dark) h1,
+body:not(.dark) h2,
+body:not(.dark) h3 {
+  color: rgba(var(--color-text), 0.9);
+  font-weight: 600;
+}
+
+.dark h1,
+.dark h2,
+.dark h3 {
+  color: rgb(var(--color-text));
+  font-weight: 700;
+}
+
+/* Stronger shadows in dark mode for common utilities */
+.dark .shadow-md {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+.dark .shadow-lg {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+.dark .shadow-xl,
+.dark .shadow-2xl {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Themed icon color utility: brown in light, yellow in dark */
+.icon-themed {
+  color: #B07D62; /* brown for light mode */
+}
+.dark .icon-themed {
+  color: rgb(var(--color-accent)); /* yellow/gold in dark mode */
+}
+
+/* Heading underline utility that adapts to theme */
+.heading-underline {
+  position: relative;
+}
+.heading-underline::after {
+  content: "";
+  display: block;
+  height: 3px; /* 2-3px per request */
+  width: 84px;
+  background: rgb(var(--color-primary));
+  border-radius: 9999px;
+  margin: 0.5rem auto 0; /* centered by default */
+}
+.dark .heading-underline::after {
+  background: rgb(var(--color-accent));
+}
+
+/* Left-aligned underline variant for hero/banner headings */
+.heading-underline-left::after {
+  margin-left: 0;
+  margin-right: 0;
+}
